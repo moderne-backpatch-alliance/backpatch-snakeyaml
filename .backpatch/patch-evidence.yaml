@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 1.27.1-backpatch-00007
+release: 1.27.1-backpatch-00008
 baseline: v1.27+backpatch.baseline
 fixes:
   - cve: CVE-2022-1471
@@ -51,10 +51,19 @@ fixes:
     artifacts:
       - org.yaml:snakeyaml
     note: Carried from 1.27.1-backpatch-00006; ported onto 1.27; fixed at 1.27.1-backpatch-00006 (backpatch-snakeyaml@a2bdea6..ce700fe).
+  - cve: CVE-2022-38750
+    upstream_fix_url: https://github.com/snakeyaml/snakeyaml/commit/fc300780da21f4bb92c148bc90257201220cf174
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2022-38750
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-snakeyaml/commit/3be291a
+    basis: adapted
+    artifacts:
+      - org.yaml:snakeyaml
+    note: New in this release; ported onto 1.27; fixed at 1.27.1-backpatch-00008 (backpatch-snakeyaml@3be291a).
 tests:
-  commit: da67b913f51492e5f64aee36b1163ad2a4ad2b32
-  command: none in this repository
-  runtime: none, no build or test ran for this release
-  report: carried, see the evidence of the release named in the note
+  commit: 3be291a807b453b949ab45416a19786fce6bed4b
+  command: JAVA_HOME=<jdk-11> /bin/bash <alliance>/work/wave2/items/scripts/maven-forked-javac.sh suite <m2>  <alliance>/work/wave2/items/scripts/zulu7u79-javac.sh -Dorg.yaml.snakeyaml.allowGlobalTags=true
+  runtime: Azul Zulu (Java 11.0.20), Apache Maven 3.9.16, javac of Zulu 7u79, macOS aarch64
+  report: snakeyaml-1.27.1-backpatch-00008-tests.zip
+  report_sha256: fcd6a7fe198856d3b2c03dc792620903e260c91503c169f7cebd54544c59b4a6
   result: pass
-  note: "this release is a tooling update, it carries no new fix, nothing ran here; its test provenance is tooling-2026-11-03-snakeyaml-1.27: a tooling update of moderne-backpatch-alliance/backpatch-snakeyaml at v1.27.1-backpatch-00006, whose .backpatch/patch-evidence.yaml says what ran"
+  note: 997 tests at the patch commit, 1 of them skipped by the suite, 0 failed, 0 errors. CVE-2022-38750's fix is upstream's fc300780, the change that also closes CVE-2022-25857 and CVE-2022-38749, carried on this series since 1.27.1-backpatch-00002 as ec923cf; this release adds upstream's issue 526 regression test Fuzzy47027Test, test-only as upstream's history for issue 526 is, the shape 1.27.1-backpatch-00003 shipped for CVE-2022-38749.
